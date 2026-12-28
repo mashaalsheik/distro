@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D-PROD-001-v1</title>
+<style>
+  :root {
+    --bg: #F4EFE4; --paper: #FFFDF8; --ink: #1E3A2F; --muted: #6B7A72;
+    --hoodie: #C9C8C1; --hoodie-shade: #B3B2AA; --hoodie-line: #9E9D95;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: var(--ink); position: relative; }
+  .layer { position: absolute; inset: 0; }
+  .head { position: absolute; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 30px;
+    padding: 26px 40px 30px; font-weight: 600; font-size: 64px; line-height: 1.12; letter-spacing: -0.02em;
+    text-align: center; width: max-content; max-width: 900px; box-shadow: 0 6px 24px rgba(30,58,47,.10); }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); font-family: "Inter", sans-serif; font-weight: 600;
+    font-size: 38px; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 10px 30px; }
+  .sheet { position: absolute; width: 470px; height: 590px; background: var(--paper); border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(30,58,47,.16); display: grid; place-items: center; }
+  .sheet svg { width: 330px; height: 330px; }
+  .grid { position: absolute; left: 80px; top: 540px; width: 840px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--paper); border-radius: 18px; padding: 14px 14px 16px; box-shadow: 0 6px 18px rgba(30,58,47,.10); }
+  .card svg { width: 100%; height: 200px; display: block; background: #EFE9DC; border-radius: 12px; }
+  .card b { display: block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; margin-top: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card span { display: block; font-family: "Inter", sans-serif; font-size: 21px; color: var(--muted); margin-top: 2px; }
+  .mark { position: absolute; left: 0; right: 0; text-align: center; }
+  .wordmark { top: 760px; font-weight: 700; font-size: 150px; letter-spacing: -0.04em; }
+  .ask { top: 990px; font-weight: 600; font-size: 60px; letter-spacing: -0.02em; }
+  .url { top: 1090px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 44px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="layer" id="s1"></div>
+<div class="layer" id="s2"></div>
+<div class="layer" id="s3"></div>
+<div class="layer" id="s4">
+  <div class="mark wordmark">Productify</div>
+  <div class="mark ask">start yours at the link in bio</div>
+  <div class="mark url">useproductify.com</div>
+</div>
+<script>
+// Fictional artwork drawn for this post: 12 doodles, each a single ink line drawing with one fill color.
+const INK = '#1E3A2F';
+const C = { mustard: '#E2B33C', coral: '#E7795E', sky: '#7DB6D8', sage: '#9DBB8E', lilac: '#B7A3D6' };
+const S = `fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
+const DOODLES = [
+  ['Sunny Days', c => `<circle cx="100" cy="100" r="38" fill="${c}" ${S.replace('fill="none" ', '')}/>${[0,45,90,135,180,225,270,315].map(a => { const r = a * Math.PI / 180; return `<line x1="${100 + 55 * Math.cos(r)}" y1="${100 + 55 * Math.sin(r)}" x2="${100 + 78 * Math.cos(r)}" y2="${100 + 78 * Math.sin(r)}" ${S}/>`; }).join('')}<path d="M86 98 q4 -6 8 0 M106 98 q4 -6 8 0 M88 114 q12 10 24 0" ${S}/>`, C.mustard],
+  ['Night Shift', c => `<path d="M128 40 a62 62 0 1 0 30 98 a52 52 0 1 1 -30 -98z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M50 50 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z M160 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" ${S}/>`, C.lilac],
+  ['Mushroom Club', c => `<path d="M30 105 C30 55 60 30 100 30 C140 30 170 55 170 105 Z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M78 105 C74 140 72 160 70 172 L130 172 C128 160 126 140 122 105" ${S}/><circle cx="70" cy="72" r="9" fill="#FFFDF8" ${S.replace('fill="none" ', '')}/><circle cx="122" cy="60" r="12" fill="#FFFDF8" ${S.replace('fill="none" ', '')}/><circle cx="145" cy="90" r="7" fill="#FFFDF8" ${S.replace('fill="none" ', '')}/>`, C.coral],
+  ['Office Cat', c => `<path d="M45 70 L52 25 L82 52 Q100 46 118 52 L148 25 L155 70 Q170 110 150 145 Q100 185 50 145 Q30 110 45 70z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M76 100 v10 M124 100 v10 M92 128 q8 8 16 0 M100 122 v6 M40 118 h30 M130 118 h30 M42 132 l28 -6 M158 132 l-28 -6" ${S}/>`, C.mustard],
+  ['Big Wave', c => `<path d="M22 150 C40 90 90 45 140 55 C175 62 178 100 150 108 C128 114 118 90 132 84" fill="none" ${S}/><path d="M22 150 C60 140 90 150 120 140 C150 130 165 150 182 150 L182 172 L22 172 Z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M60 120 c10 -12 24 -16 36 -12" ${S}/>`, C.sky],
+  ['Desert Friend', c => `<path d="M85 160 V60 a15 15 0 0 1 30 0 V160 M85 115 H62 a12 12 0 0 1 -12 -12 V82 a9 9 0 0 1 18 0 V96 H85 M115 100 h22 a10 10 0 0 0 10 -10 V72 a9 9 0 0 1 18 0 v18 a28 28 0 0 1 -28 28 h-22" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M60 160 h80 l-10 24 h-60z" fill="#FFFDF8" ${S.replace('fill="none" ', '')}/>`, C.sage],
+  ['Coffee First', c => `<path d="M45 80 h100 v50 a40 40 0 0 1 -40 40 h-20 a40 40 0 0 1 -40 -40z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M145 95 h10 a18 18 0 0 1 0 36 h-12 M75 62 c-10 -14 10 -20 0 -36 M100 62 c-10 -14 10 -20 0 -36 M125 62 c-10 -14 10 -20 0 -36" ${S}/>`, C.coral],
+  ['Saturn Return', c => `<circle cx="100" cy="100" r="44" fill="${c}" ${S.replace('fill="none" ', '')}/><ellipse cx="100" cy="104" rx="84" ry="24" transform="rotate(-18 100 104)" ${S}/><path d="M40 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" ${S}/>`, C.lilac],
+  ['Daisy', c => `${[0,60,120,180,240,300].map(a => `<ellipse cx="100" cy="58" rx="18" ry="36" transform="rotate(${a} 100 100)" fill="#FFFDF8" ${S.replace('fill="none" ', '')}/>`).join('')}<circle cx="100" cy="100" r="22" fill="${c}" ${S.replace('fill="none" ', '')}/>`, C.mustard],
+  ['Slow Mode', c => `<path d="M30 160 h120 c20 0 30 -14 30 -30 l-14 -40 M158 92 l-6 -28 M172 88 l6 -26" ${S}/><circle cx="96" cy="110" r="46" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M96 110 m-24 0 a24 24 0 1 1 24 24 a12 12 0 1 1 -12 -12" ${S}/>`, C.sage],
+  ['Rainy Day', c => `<path d="M50 110 a30 30 0 0 1 10 -58 a40 40 0 0 1 76 6 a28 28 0 0 1 14 52 z" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M70 135 l-8 20 M100 135 l-8 20 M130 135 l-8 20 M85 165 l-6 14 M115 165 l-6 14" ${S}/>`, C.sky],
+  ['Lemon', c => `<ellipse cx="100" cy="108" rx="66" ry="50" transform="rotate(-20 100 108)" fill="${c}" ${S.replace('fill="none" ', '')}/><path d="M150 70 c8 -18 22 -24 34 -22 c-2 16 -14 26 -32 26 M78 104 q6 -6 12 0 M110 96 q6 -6 12 0 M90 124 q12 8 24 -4" ${S}/>`, C.mustard],
+];
+const doodle = (i, w = 200) => { const [, f, c] = DOODLES[i % DOODLES.length]; return `<svg viewBox="0 0 200 200" width="${w}" height="${w}">${f(c)}</svg>`; };
+
+const HOODIE_BODY = 'M232 92 C205 98 170 106 150 118 L60 546 L130 566 L172 264 L172 600 L428 600 L428 264 L470 566 L540 546 L450 118 C430 106 395 98 368 92 Z';
+function hoodie(i, fill = 'var(--hoodie)', opacity = 1) {
+  const [, f, c] = DOODLES[i % DOODLES.length];
+  return `<svg viewBox="0 0 600 640" style="opacity:${opacity}">
+    <path d="M222 104 C212 44 258 16 300 16 C342 16 388 44 378 104 Z" fill="var(--hoodie-shade)" stroke="var(--hoodie-line)" stroke-width="4"/>
+    <path d="${HOODIE_BODY}" fill="${fill}" stroke="var(--hoodie-line)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M232 92 C256 146 344 146 368 92" fill="var(--hoodie-shade)" stroke="var(--hoodie-line)" stroke-width="4"/>
+    <path d="M276 134 L270 212 M324 134 L330 212" stroke="#F4EFE4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M172 572 H428 M64 528 L132 546 M536 528 L468 546" stroke="var(--hoodie-line)" stroke-width="4"/>
+    <path d="M212 468 H388 L408 556 H192 Z" fill="none" stroke="var(--hoodie-line)" stroke-width="4" stroke-linejoin="round"/>
+    <g transform="translate(212 222) scale(0.88)">${f(c)}</g>
+  </svg>`;
+}
+
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const pop = (t, start, dur = 0.28) => { const x = clamp((t - start) / dur); return x === 0 ? 0 : 1 + 0.12 * Math.sin(Math.PI * x) * (1 - x) * 3 - (1 - easeOut(x)) * 0.15; };
+
+// Scene 1: hook over a fanned stack of design sheets
+const FAN = [[-150, 1050, -9, 7], [150, 1060, 8, 4], [-70, 1020, -4, 9], [80, 1030, 5, 1], [0, 1010, 0, 0]];
+$('s1').innerHTML = `
+  <div class="head" id="h1" style="top:250px">me in january with<br>30 finished designs</div>
+  <div class="head" id="h2" style="top:470px">and none in my shop yet</div>
+  ${FAN.map(([x, y, r, d], k) => `<div class="sheet" id="sh${k}" style="left:${540 - 235 + x}px;top:${y - 295}px;transform:rotate(${r}deg)">${doodle(d, 330)}</div>`).join('')}
+  <div class="pill" id="p1" style="top:1390px">30 designs</div>`;
+
+// Scene 2: one setup, hoodie stack, chest design swapping
+$('s2').innerHTML = `
+  <div class="head" id="h3" style="top:250px">one hoodie setup<br>for the whole folder</div>
+  <div class="head" id="h4" style="top:250px">review, then<br>sync to Printify</div>
+  <div style="position:absolute;left:258px;top:680px;width:600px;transform:rotate(6deg)">${hoodie(2, 'var(--hoodie-shade)', .55)}</div>
+  <div style="position:absolute;left:222px;top:660px;width:600px;transform:rotate(-5deg)">${hoodie(4, 'var(--hoodie-shade)', .75)}</div>
+  <div id="hoodieTop" style="position:absolute;left:240px;top:640px;width:600px"></div>
+  <div class="pill" id="p2" style="top:1440px">30 designs, 1 setup</div>`;
+const swaps = Array.from({ length: 30 }, (_, i) => hoodie(i));
+
+// Scene 3: products in the shop
+const NAMES = DOODLES.map(d => d[0] + ' Hoodie');
+$('s3').innerHTML = `
+  <div class="head" id="h5" style="top:250px">30 new hoodies<br>in my shop</div>
+  <div class="grid">${Array.from({ length: 9 }, (_, i) => `<div class="card" id="c${i}">${hoodie(i).replace('<svg ', '<svg preserveAspectRatio="xMidYMid meet" ')}<b>${NAMES[i]}</b><span>Hoodie · 6 colors</span></div>`).join('')}</div>`;
+
+window.DURATION = 11;
+window.render = t => {
+  const show = (id, on) => { $(id).style.display = on ? '' : 'none'; };
+  show('s1', t < 3.2); show('s2', t >= 3.2 && t < 7); show('s3', t >= 7 && t < 9.4); show('s4', t >= 9.4);
+  if (t < 3.2) {
+    FAN.forEach((_, k) => { const e = $('sh' + k); const p = easeOut((t - k * 0.08) / 0.35); e.style.opacity = p; e.style.marginTop = (1 - p) * 120 + 'px'; });
+    $('h1').style.opacity = 1;
+    $('h2').style.opacity = t >= 1.6 ? 1 : 0;
+    $('h2').style.transform = `translateX(-50%) scale(${t >= 1.6 ? pop(t, 1.6) : 1})`;
+    $('p1').style.opacity = clamp((t - 0.5) / 0.2);
+  } else if (t < 7) {
+    $('h3').style.display = t < 5.1 ? '' : 'none';
+    $('h4').style.display = t >= 5.1 ? '' : 'none';
+    const i = Math.floor((t - 3.2) / 0.2);
+    $('hoodieTop').innerHTML = swaps[i % swaps.length];
+  } else if (t < 9.4) {
+    for (let i = 0; i < 9; i++) { const e = $('c' + i); const p = easeOut((t - 7 - i * 0.05) / 0.3); e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * 60}px)`; }
+  } else {
+    const p = easeOut((t - 9.4) / 0.4);
+    document.querySelectorAll('#s4 .mark').forEach((e, k) => { const q = easeOut((t - 9.4 - k * 0.15) / 0.4); e.style.opacity = q; e.style.transform = `translateY(${(1 - q) * 30}px)`; });
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
